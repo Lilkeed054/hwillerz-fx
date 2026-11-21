@@ -1,5 +1,7 @@
-import { ArrowRight, Wallet, ArrowUpFromLine, Bitcoin, Check } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, ArrowRight } from 'lucide-react'
 import Reveal from './Reveal'
+import { stats } from '../data/site'
 
 const highlights = [
   'Guidance on forex deposits and withdrawals',
@@ -8,49 +10,62 @@ const highlights = [
   'Direct contact with your agent on WhatsApp',
 ]
 
+function Stat({ value, suffix, label, delay = 0 }) {
+  const ref = useRef(null)
+  const [display, setDisplay] = useState(0)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduced) { setDisplay(value); return }
+
+    let raf = 0
+    let started = false
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started) {
+        started = true
+        const start = performance.now()
+        const duration = 1400
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / duration)
+          const eased = 1 - Math.pow(1 - p, 3)
+          setDisplay(Math.round(value * eased))
+          if (p < 1) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      }
+    }, { threshold: 0.4 })
+
+    io.observe(node)
+    return () => {
+      io.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [value])
+
+  return (
+    <div className="stat" ref={ref} style={{ transitionDelay: `${delay}ms` }}>
+      <div className="stat__value">
+        {display}
+        <span className="stat__suffix">{suffix}</span>
+      </div>
+      <div className="stat__label">{label}</div>
+    </div>
+  )
+}
+
 export default function About() {
   return (
     <section id="about" className="section about">
       <div className="container about__inner">
-        <Reveal className="about__visual">
-          <div className="about-panel">
-            <div className="about-tile">
-              <span className="about-tile__icon">
-                <Wallet size={19} />
-              </span>
-              <div>
-                <strong>Deposits</strong>
-                <p>Fund your trading account with guidance at every step.</p>
-              </div>
-            </div>
-
-            <div className="about-tile">
-              <span className="about-tile__icon">
-                <ArrowUpFromLine size={19} />
-              </span>
-              <div>
-                <strong>Withdrawals</strong>
-                <p>Get assistance with the payout process from your broker.</p>
-              </div>
-            </div>
-
-            <div className="about-tile">
-              <span className="about-tile__icon">
-                <Bitcoin size={19} />
-              </span>
-              <div>
-                <strong>Cryptocurrency</strong>
-                <p>Transactions across supported digital assets.</p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={120} className="about__copy">
-          <span className="eyebrow">About Hwillerz FX</span>
+        <Reveal variant="blur" className="about__copy">
+          <span className="eyebrow">02 · About Hwillerz FX</span>
           <h2 className="section-title">
             A payment agent built around{' '}
-            <span className="accent">trust and clarity.</span>
+            <em className="accent-serif">trust and clarity.</em>
           </h2>
           <p className="section-sub">
             Hwillerz FX Payment Agent is a Zimbabwean payment assistance service
@@ -68,7 +83,7 @@ export default function About() {
             {highlights.map((item) => (
               <li key={item}>
                 <span className="checklist__tick">
-                  <Check size={13} strokeWidth={3} />
+                  <Check size={12} strokeWidth={3} />
                 </span>
                 {item}
               </li>
@@ -76,9 +91,21 @@ export default function About() {
           </ul>
 
           <a className="btn btn--ghost" href="#services">
-            Explore our services
-            <ArrowRight size={16} />
+            Explore services
+            <ArrowRight size={15} className="btn__arrow" />
           </a>
+        </Reveal>
+
+        <Reveal variant="blur" delay={120} className="about__stats">
+          {stats.map((s, i) => (
+            <Stat
+              key={s.label}
+              value={s.value}
+              suffix={s.suffix}
+              label={s.label}
+              delay={i * 100}
+            />
+          ))}
         </Reveal>
       </div>
     </section>

@@ -10,7 +10,8 @@ export default function WhatsAppFab() {
       rel="noreferrer"
       aria-label="Chat with Hwillerz FX on WhatsApp"
     >
-      <MessageCircle size={24} />
+      <MessageCircle size={19} />
+      <span className="fab__label">Chat with us</span>
     </a>
   )
 }

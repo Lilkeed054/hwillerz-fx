@@ -1,147 +1,135 @@
+import { useEffect, useRef } from 'react'
 import {
-    ArrowRight,
-    ArrowDownToLine,
-    ArrowUpFromLine,
-    Coins,
-    ShieldCheck,
-    Zap,
-    Headset,
-  } from 'lucide-react'
-  import Reveal from './Reveal'
-  
-  export default function Hero() {
-    return (
-      <section id="home" className="hero">
-        <div className="hero__grid-bg" aria-hidden="true" />
-        <div className="hero__glow hero__glow--a" aria-hidden="true" />
-        <div className="hero__glow hero__glow--b" aria-hidden="true" />
-  
-        <div className="container hero__inner">
-          <div className="hero__copy">
-            <Reveal>
-              <span className="eyebrow">Forex Payment Agent · Zimbabwe</span>
-            </Reveal>
-  
-            <Reveal delay={80}>
-              <h1>
-                Your Trading Payments, <span className="accent">Made Simple.</span>
-              </h1>
-            </Reveal>
-  
-            <Reveal delay={160}>
-              <p className="hero__sub">
-                Your trusted payment partner for convenient forex deposits and
-                withdrawals. Get assistance with funding and withdrawing from
-                supported trading brokers.
-              </p>
-            </Reveal>
-  
-            <Reveal delay={240}>
-              <div className="hero__cta">
-                <a className="btn btn--primary" href="#contact">
-                  Make a Deposit
-                  <ArrowRight size={17} />
-                </a>
-                <a className="btn btn--ghost" href="#contact">
-                  Request a Withdrawal
-                </a>
-              </div>
-            </Reveal>
-  
-            <Reveal delay={320}>
-              <ul className="hero__trust">
-                <li>
-                  <ShieldCheck size={16} /> Guided, secure transactions
-                </li>
-                <li>
-                  <Zap size={16} /> Fast, direct responses
-                </li>
-                <li>
-                  <Headset size={16} /> Personal agent support
-                </li>
-              </ul>
-            </Reveal>
-          </div>
-  
-          <Reveal delay={200} className="hero__visual">
-            <div className="hero-card">
-              <div className="hero-card__head">
-                <div>
-                  <small>Payment assistance</small>
-                  <strong>Deposits &amp; Withdrawals</strong>
+  ArrowRight,
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  Landmark,
+  Check,
+  ShieldCheck,
+  Zap,
+  Headset,
+} from 'lucide-react'
+import Reveal from './Reveal'
+import SplitText from './SplitText'
+
+export default function Hero() {
+  const heroRef = useRef(null)
+
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el) return
+
+    const onMove = (e) => {
+      const rect = el.getBoundingClientRect()
+      const x = ((e.clientX - rect.left) / rect.width) * 100
+      const y = ((e.clientY - rect.top) / rect.height) * 100
+      el.style.setProperty('--mx', `${x}%`)
+      el.style.setProperty('--my', `${y}%`)
+    }
+
+    el.addEventListener('mousemove', onMove)
+    return () => el.removeEventListener('mousemove', onMove)
+  }, [])
+
+  return (
+    <section id="home" className="hero" ref={heroRef}>
+      <div className="hero__blob hero__blob--a" aria-hidden="true" />
+      <div className="hero__blob hero__blob--b" aria-hidden="true" />
+      <div className="hero__grid" aria-hidden="true" />
+
+      <div className="container hero__inner">
+        <div className="hero__copy">
+          <Reveal>
+            <span className="eyebrow">01 · Payments for serious traders</span>
+          </Reveal>
+
+          <h1 className="hero-title">
+            <span className="hero-title__line">
+              <SplitText delay={100}>Your trading payments,</SplitText>
+            </span>
+            <span className="hero-title__line hero-title__line--accent">
+              <SplitText delay={900}>made simple.</SplitText>
+            </span>
+          </h1>
+
+          <Reveal delay={400}>
+            <p className="hero__sub">
+              Your trusted payment partner for convenient forex deposits and
+              withdrawals. Get assistance funding and withdrawing from supported
+              trading brokers — guided by a real person, not a chatbot.
+            </p>
+          </Reveal>
+
+          <Reveal delay={520}>
+            <div className="hero__cta">
+              <a className="btn btn--primary" href="#contact">
+                Make a deposit
+                <ArrowRight size={16} className="btn__arrow" />
+              </a>
+              <a className="btn btn--ghost" href="#contact">
+                Request a withdrawal
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={620}>
+            <ul className="hero__trust">
+              <li><ShieldCheck size={15} /> Guided, secure transactions</li>
+              <li><Zap size={15} /> Fast, direct responses</li>
+              <li><Headset size={15} /> Personal agent support</li>
+            </ul>
+          </Reveal>
+        </div>
+
+        <Reveal delay={300} variant="scale" className="hero__visual">
+          <div className="hero-bento-wrap">
+            <div className="hero-bento">
+              <div className="bento-tile bento-tile--wide">
+                <div className="bento-tile__head">
+                  <span className="bento-tile__icon">
+                    <ArrowDownToLine size={15} />
+                  </span>
+                  <span className="bento-tile__tag">EcoCash</span>
                 </div>
-                <span className="pill">Preview</span>
-              </div>
-  
-              <div className="spark" aria-hidden="true">
-                <svg viewBox="0 0 320 120" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#D4AF62" stopOpacity="0.32" />
-                      <stop offset="100%" stopColor="#D4AF62" stopOpacity="0" />
-                    </linearGradient>
-                    <linearGradient id="sparkLine" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#A9832F" />
-                      <stop offset="100%" stopColor="#EBCF96" />
-                    </linearGradient>
-                  </defs>
+                <div className="bento-tile__title">Deposits</div>
+                <div className="bento-tile__sub">Fund any broker account</div>
+                <svg className="bento-tile__spark" viewBox="0 0 200 40" preserveAspectRatio="none">
                   <path
-                    d="M0,96 L30,82 L60,88 L90,64 L120,72 L150,50 L180,58 L210,38 L240,46 L270,26 L300,32 L320,18 L320,120 L0,120 Z"
-                    fill="url(#sparkFill)"
-                  />
-                  <path
-                    className="spark__line"
-                    d="M0,96 L30,82 L60,88 L90,64 L120,72 L150,50 L180,58 L210,38 L240,46 L270,26 L300,32 L320,18"
+                    d="M0,30 L20,26 L40,28 L60,20 L80,22 L100,14 L120,18 L140,10 L160,14 L180,6 L200,10"
+                    stroke="#60a5fa"
+                    strokeWidth="1.8"
                     fill="none"
-                    stroke="url(#sparkLine)"
-                    strokeWidth="2.5"
                     strokeLinecap="round"
-                    strokeLinejoin="round"
                   />
                 </svg>
               </div>
-  
-              <div className="hero-card__rows">
-                <div className="mock-row">
-                  <span className="mock-icon mock-icon--gold">
-                    <ArrowDownToLine size={15} />
-                  </span>
-                  <div className="mock-text">
-                    <strong>Deposit</strong>
-                    <small>Broker account funding</small>
-                  </div>
-                  <span className="mock-tag">EcoCash</span>
-                </div>
-  
-                <div className="mock-row">
-                  <span className="mock-icon mock-icon--gold">
-                    <ArrowUpFromLine size={15} />
-                  </span>
-                  <div className="mock-text">
-                    <strong>Withdrawal</strong>
-                    <small>Crypto payout, cash in hand</small>
-                  </div>
-                  <span className="mock-tag">Crypto</span>
-                </div>
-  
-                <div className="mock-row">
-                  <span className="mock-icon">
-                    <Coins size={15} />
-                  </span>
-                  <div className="mock-text">
-                    <strong>Cryptocurrency</strong>
-                    <small>BTC · ETH · USDT</small>
-                  </div>
-                  <span className="mock-tag">Crypto</span>
-                </div>
+
+              <div className="bento-tile">
+                <span className="bento-tile__icon">
+                  <ArrowUpFromLine size={15} />
+                </span>
+                <div className="bento-tile__title">Withdrawals</div>
+                <div className="bento-tile__sub">Crypto payout, cash in hand</div>
               </div>
-  
-              <p className="hero-card__note">
-                Illustrative preview only — not a live transaction.
-              </p>
+
+              <div className="bento-tile">
+                <span className="bento-tile__icon">
+                  <Landmark size={15} />
+                </span>
+                <div className="bento-tile__title">All brokers</div>
+                <div className="bento-tile__sub">Exness · Deriv · Weltrade…</div>
+              </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
-    )
-  }
+
+            <div className="hero-badge">
+              <span className="hero-badge__check">
+                <Check size={11} strokeWidth={3} />
+              </span>
+              500+ traders guided
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}

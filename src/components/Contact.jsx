@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import {
-  Phone,
   MessageCircle,
   Send,
   Info,
   Instagram,
   CheckCircle2,
   AlertTriangle,
+  Phone,
 } from 'lucide-react'
 import Reveal from './Reveal'
 import {
@@ -26,7 +26,6 @@ const emptyForm = {
   message: '',
 }
 
-/* Build a nicely formatted WhatsApp message from the form. */
 function buildWhatsAppMessage(form) {
   const lines = [
     '*New Transaction Enquiry — Hwillerz FX*',
@@ -45,7 +44,7 @@ function buildWhatsAppMessage(form) {
 
 export default function Contact() {
   const [form, setForm] = useState(emptyForm)
-  const [status, setStatus] = useState('idle') // idle | invalid | opened
+  const [status, setStatus] = useState('idle')
   const [waUrl, setWaUrl] = useState('')
 
   const handleChange = (event) => {
@@ -56,19 +55,14 @@ export default function Contact() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-
     const required = ['fullName', 'broker', 'method', 'amount']
-    const missing = required.some((key) => !form[key].trim())
-    if (missing) {
+    if (required.some((k) => !form[k].trim())) {
       setStatus('invalid')
       return
     }
-
     const text = buildWhatsAppMessage(form)
     const url = `${WHATSAPP_PRIMARY}?text=${encodeURIComponent(text)}`
     setWaUrl(url)
-
-    /* Opens the WhatsApp app on mobile, WhatsApp Web on desktop. */
     window.open(url, '_blank', 'noopener,noreferrer')
     setStatus('opened')
   }
@@ -76,62 +70,62 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <Reveal className="section-head">
-          <span className="eyebrow">Get in touch</span>
-          <h2 className="section-title">Contact Hwillerz FX</h2>
+        <Reveal variant="blur" className="section-head">
+          <span className="eyebrow">07 · Get in touch</span>
+          <h2 className="section-title">
+            Let&apos;s get your <em className="accent-serif">transaction moving.</em>
+          </h2>
           <p className="section-sub">
-            Message us on WhatsApp or give us a call — we&apos;ll guide you through
-            your deposit or withdrawal.
+            Message us on WhatsApp or give us a call — we&apos;ll guide you
+            through the whole process.
           </p>
         </Reveal>
 
         <div className="contact__grid">
-          <Reveal className="contact__info">
-            <div className="contact-cards">
-              {contacts.map((contact) => (
-                <div className="contact-card" key={contact.phone}>
-                  <div className="contact-card__top">
-                    <Phone size={17} />
-                    <span>{contact.label}</span>
+          <Reveal variant="blur" className="contact__info">
+            <div className="contact-rows">
+              {contacts.map((c) => (
+                <div className="contact-row" key={c.phone}>
+                  <div className="contact-row__meta">
+                    <span className="contact-row__label">{c.label}</span>
+                    <a className="contact-row__num" href={`tel:${c.tel}`}>
+                      {c.phone}
+                    </a>
                   </div>
-                  <a className="contact-card__num" href={`tel:${contact.tel}`}>
-                    {contact.phone}
-                  </a>
-                  <div className="contact-card__actions">
+                  <div className="contact-row__actions">
                     <a
                       className="btn btn--primary btn--sm"
-                      href={contact.whatsapp}
+                      href={c.whatsapp}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <MessageCircle size={15} />
-                      WhatsApp
+                      <MessageCircle size={14} /> WhatsApp
                     </a>
-                    <a className="btn btn--ghost btn--sm" href={`tel:${contact.tel}`}>
-                      Call
+                    <a className="btn btn--ghost btn--sm" href={`tel:${c.tel}`}>
+                      <Phone size={14} /> Call
                     </a>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="contact__social">
-              {socials.map((social) => (
+            <div className="contact__socials">
+              {socials.map((s) => (
                 <a
-                  key={social.handle}
+                  key={s.handle}
                   className="social"
-                  href={social.href}
+                  href={s.href}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Instagram size={16} />
-                  {social.handle}
+                  <Instagram size={15} />
+                  {s.handle}
                 </a>
               ))}
             </div>
 
             <div className="contact__note">
-              <Info size={17} />
+              <Info size={16} />
               <p>
                 We never ask for your broker login password. Only share the
                 details needed to guide your transaction.
@@ -139,7 +133,7 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="contact__form-wrap">
+          <Reveal variant="blur" delay={120}>
             <form className="form" onSubmit={handleSubmit} noValidate>
               <h3 className="form__title">Transaction enquiry</h3>
               <p className="form__sub">
@@ -183,10 +177,8 @@ export default function Contact() {
                     value={form.type}
                     onChange={handleChange}
                   >
-                    {transactionTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
+                    {transactionTypes.map((t) => (
+                      <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
                 </div>
@@ -201,10 +193,8 @@ export default function Contact() {
                     required
                   >
                     <option value="">Select a method</option>
-                    {formPaymentMethods.map((method) => (
-                      <option key={method} value={method}>
-                        {method}
-                      </option>
+                    {formPaymentMethods.map((m) => (
+                      <option key={m} value={m}>{m}</option>
                     ))}
                   </select>
                 </div>
@@ -237,15 +227,14 @@ export default function Contact() {
               </div>
 
               <button className="btn btn--primary btn--full" type="submit">
-                <Send size={16} />
+                <Send size={15} />
                 Send via WhatsApp
               </button>
 
               {status === 'invalid' && (
                 <p className="form__notice form__notice--error" role="alert">
                   <AlertTriangle size={15} />
-                  Please fill in your name, broker, payment method and amount so
-                  we can send the enquiry.
+                  Please fill in your name, broker, payment method and amount.
                 </p>
               )}
 
@@ -253,14 +242,9 @@ export default function Contact() {
                 <p className="form__notice form__notice--success" role="status">
                   <CheckCircle2 size={15} />
                   <span>
-                    WhatsApp is opening with your enquiry — press <strong>Send</strong>{' '}
-                    in the chat to deliver it. If nothing opened,{' '}
-                    <a
-                      className="inline-link"
-                      href={waUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    WhatsApp is opening with your enquiry — press{' '}
+                    <strong>Send</strong> to deliver it. If nothing opened,{' '}
+                    <a className="inline-link" href={waUrl} target="_blank" rel="noreferrer">
                       tap here
                     </a>
                     .

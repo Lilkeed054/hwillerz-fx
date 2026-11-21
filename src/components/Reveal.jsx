@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Reveals children with a subtle fade + rise once they enter the viewport.
- * Falls back to visible instantly if IntersectionObserver is unavailable
- * or the user prefers reduced motion.
+ * Reveals children on scroll.
+ * variant: 'up' | 'blur' | 'scale'
  */
 export default function Reveal({
   children,
   delay = 0,
+  variant = 'up',
   className = '',
   as: Tag = 'div',
 }) {
@@ -27,24 +27,26 @@ export default function Reveal({
       return
     }
 
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true)
-          observer.disconnect()
+          io.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
     )
 
-    observer.observe(node)
-    return () => observer.disconnect()
+    io.observe(node)
+    return () => io.disconnect()
   }, [])
 
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`reveal reveal--${variant} ${
+        visible ? 'is-visible' : ''
+      } ${className}`.trim()}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}

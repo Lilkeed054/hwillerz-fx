@@ -7,38 +7,40 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer__grid">
-          <div className="footer__brand">
-            <a className="logo" href="#home">
-              <span className="logo__mark" aria-hidden="true">H</span>
-              <span className="logo__text">
-                HWILLERZ <em>FX</em>
-              </span>
-            </a>
-            <p className="footer__tag">Hwillerz FX Payment Agent</p>
-            <p className="footer__blurb">
-              Payment assistance for forex traders — deposits, withdrawals and
-              cryptocurrency transactions, handled with clarity and care.
-            </p>
+        <div className="footer__head">
+          <div className="footer__wordmark">
+            Hwillerz <em>FX</em>
+          </div>
+          <p className="footer__tagline">
+            Payments for the modern forex trader — clear, guided and personal.
+          </p>
+        </div>
 
+        <div className="footer__grid">
+          <div className="footer__col footer__col--brand">
+            <p className="footer__blurb">
+              Hwillerz FX Payment Agent is a Zimbabwean payment assistance
+              service for forex traders. We help clients deposit, withdraw and
+              transact across supported channels.
+            </p>
             <div className="footer__socials">
-              {socials.map((social) => (
+              {socials.map((s) => (
                 <a
-                  key={social.handle}
-                  className="social"
-                  href={social.href}
+                  key={s.handle}
+                  className="social social--dark"
+                  href={s.href}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Instagram size={16} />
-                  {social.handle}
+                  <Instagram size={15} />
+                  {s.handle}
                 </a>
               ))}
             </div>
           </div>
 
           <div className="footer__col">
-            <h4>Quick Links</h4>
+            <h4>Navigate</h4>
             <ul>
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -51,17 +53,17 @@ export default function Footer() {
           <div className="footer__col">
             <h4>Contact</h4>
             <ul>
-              {contacts.map((contact) => (
-                <li key={contact.phone}>
-                  <a href={`tel:${contact.tel}`}>
-                    <Phone size={14} /> {contact.phone}
+              {contacts.map((c) => (
+                <li key={c.phone}>
+                  <a href={`tel:${c.tel}`}>
+                    <Phone size={13} /> {c.phone}
                   </a>
                 </li>
               ))}
-              {contacts.map((contact) => (
-                <li key={`wa-${contact.phone}`}>
-                  <a href={contact.whatsapp} target="_blank" rel="noreferrer">
-                    <MessageCircle size={14} /> WhatsApp {contact.phone}
+              {contacts.map((c) => (
+                <li key={`wa-${c.phone}`}>
+                  <a href={c.whatsapp} target="_blank" rel="noreferrer">
+                    <MessageCircle size={13} /> WhatsApp {c.phone}
                   </a>
                 </li>
               ))}
@@ -69,10 +71,10 @@ export default function Footer() {
           </div>
 
           <div className="footer__col">
-            <h4>Payment Methods</h4>
+            <h4>Payments</h4>
             <ul className="footer__methods">
-              {paymentMethods.slice(0, 7).map((method) => (
-                <li key={method.name}>{method.name}</li>
+              {paymentMethods.slice(0, 7).map((m) => (
+                <li key={m.name}>{m.name}</li>
               ))}
             </ul>
           </div>
@@ -91,6 +93,11 @@ export default function Footer() {
             requirements of the relevant payment provider. Trading forex and
             cryptocurrencies carries risk; always verify details directly with us
             before sending any funds.
+          </p>
+
+          <p className="footer__credit">
+            Website designed &amp; developed by{' '}
+            <span className="footer__credit-name">Lumen Works</span>
           </p>
         </div>
       </div>
